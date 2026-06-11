@@ -1,0 +1,1002 @@
+/* UserVault — styles ported 1:1 from design/Cadre Login + Users.dc.html.
+   Static styling lives here as classes (so :hover/:focus/keyframes work);
+   per-row dynamic colours (avatars, status pills) are applied inline. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: #f7f6f3;
+}
+
+body {
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1b1b18;
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+select,
+button {
+  font-family: inherit;
+}
+
+input::placeholder {
+  color: #a29e94;
+}
+
+input:focus,
+select:focus,
+button:focus {
+  outline: none;
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes panelIn {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.uv-app {
+  min-height: 100vh;
+  background: #f7f6f3;
+}
+
+/* ── Full-screen spinner (initial auth check) ───────────────────────────────── */
+.uv-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #f7f6f3;
+}
+.uv-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid #d9e3dd;
+  border-top-color: #1e6b52;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ════════════════════════════════ LOGIN ════════════════════════════════════ */
+.uv-login {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 100vh;
+}
+
+/* Brand panel */
+.uv-brand {
+  background: #12342a;
+  color: #f2f1ec;
+  padding: 52px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  background-image: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px,
+      transparent 64px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px,
+      transparent 64px
+    ),
+    radial-gradient(900px 500px at 20% 110%, rgba(74, 160, 120, 0.25), transparent 70%);
+}
+.uv-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.uv-brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #2e7d5f;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: #f2f1ec;
+}
+.uv-brand-name {
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.uv-brand-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8fbfa8;
+  margin-bottom: 20px;
+}
+.uv-brand-headline {
+  font-size: 58px;
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  max-width: 480px;
+  text-wrap: balance;
+}
+.uv-brand-sub {
+  margin-top: 22px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #b8cec2;
+  max-width: 380px;
+}
+.uv-brand-foot {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  color: #6e8f7f;
+}
+
+/* Form column */
+.uv-login-form-col {
+  display: grid;
+  place-items: center;
+  padding: 48px 32px;
+}
+.uv-login-card {
+  width: 100%;
+  max-width: 392px;
+  animation: fadeUp 0.45s ease both;
+}
+.uv-login-title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.uv-login-subtitle {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: #6e6b64;
+}
+.uv-auth-error {
+  margin-top: 20px;
+  background: #f7e7e4;
+  border: 1px solid #e5c4bc;
+  color: #8e3325;
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  animation: fadeUp 0.25s ease both;
+}
+.uv-form {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.uv-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.uv-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  background: #ffffff;
+  border: 1px solid #e0ddd5;
+  color: #1b1b18;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.uv-input:focus {
+  border-color: #1e6b52;
+  box-shadow: 0 0 0 3px rgba(30, 107, 82, 0.12);
+}
+.uv-input--error {
+  border-color: #c24532;
+}
+.uv-field-error {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #b3402e;
+}
+.uv-pw-wrap {
+  position: relative;
+}
+.uv-input--pw {
+  padding-right: 64px;
+}
+.uv-pw-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: #f1efe9;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #57544c;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.uv-pw-toggle:hover {
+  background: #e7e4dc;
+}
+.uv-login-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.uv-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #57544c;
+  cursor: pointer;
+}
+.uv-remember input {
+  width: 15px;
+  height: 15px;
+  accent-color: #1e6b52;
+  cursor: pointer;
+}
+.uv-link-btn {
+  border: none;
+  background: none;
+  font-size: 13.5px;
+  color: #1e6b52;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+.uv-link-btn:hover {
+  text-decoration: underline;
+}
+.uv-btn-primary {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #1e6b52;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.uv-btn-primary:hover {
+  background: #175a44;
+}
+.uv-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+.uv-demo {
+  margin-top: 22px;
+  border: 1px dashed #d5d1c6;
+  border-radius: 8px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.uv-demo-text {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #6e6b64;
+  line-height: 1.5;
+}
+.uv-demo-btn {
+  border: 1px solid #d5d1c6;
+  background: #ffffff;
+  border-radius: 7px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1b1b18;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease;
+}
+.uv-demo-btn:hover {
+  background: #f1efe9;
+}
+
+/* ════════════════════════════════ DASHBOARD ════════════════════════════════ */
+.uv-dash {
+  min-height: 100vh;
+  animation: fadeIn 0.35s ease both;
+}
+
+.uv-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e7e4dc;
+}
+.uv-topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.uv-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.uv-topbar-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #1e6b52;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #ffffff;
+}
+.uv-topbar-name {
+  font-weight: 600;
+  font-size: 15.5px;
+}
+.uv-topbar-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a29e94;
+  margin-left: 6px;
+  padding-left: 14px;
+  border-left: 1px solid #e7e4dc;
+}
+.uv-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.uv-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.uv-user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e3eee8;
+  color: #1e5c47;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+.uv-user-email {
+  font-size: 13.5px;
+  font-weight: 500;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uv-btn-ghost {
+  border: 1px solid #e0ddd5;
+  background: #ffffff;
+  border-radius: 7px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #57544c;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.uv-btn-ghost:hover {
+  background: #f1efe9;
+}
+
+.uv-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+.uv-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.uv-h1 {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.uv-count {
+  margin-top: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #8a867c;
+}
+.uv-title-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.uv-search {
+  width: 260px;
+  box-sizing: border-box;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  background: #ffffff;
+  border: 1px solid #e0ddd5;
+  color: #1b1b18;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.uv-search:focus {
+  border-color: #1e6b52;
+  box-shadow: 0 0 0 3px rgba(30, 107, 82, 0.12);
+}
+.uv-btn-add {
+  border: none;
+  background: #1e6b52;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+.uv-btn-add:hover {
+  background: #175a44;
+}
+
+/* Table card */
+.uv-card {
+  margin-top: 22px;
+  background: #ffffff;
+  border: 1px solid #e7e4dc;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(27, 27, 24, 0.04);
+}
+.uv-table-head,
+.uv-row {
+  display: grid;
+  grid-template-columns: minmax(230px, 2.2fr) 0.9fr 1fr 1.05fr 138px;
+  align-items: center;
+}
+.uv-table-head {
+  padding: 12px 20px;
+  background: #faf9f5;
+  border-bottom: 1px solid #e7e4dc;
+}
+.uv-th {
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  gap: 5px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a867c;
+}
+button.uv-th {
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+button.uv-th:hover {
+  color: #1b1b18;
+}
+.uv-row {
+  padding: 13px 20px;
+  border-bottom: 1px solid #f0ede6;
+  transition: background 0.12s ease;
+}
+.uv-row:last-child {
+  border-bottom: none;
+}
+.uv-row:hover {
+  background: #faf9f5;
+}
+.uv-cell-member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.uv-row-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+.uv-row-name {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.uv-row-email {
+  font-size: 12.5px;
+  color: #8a867c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.uv-cell-role {
+  font-size: 13.5px;
+  color: #3a372f;
+}
+.uv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 99px;
+  padding: 4px 11px 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.uv-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.uv-cell-added {
+  font-size: 13px;
+  color: #57544c;
+}
+.uv-cell-actions {
+  display: flex;
+  gap: 7px;
+  justify-content: flex-end;
+}
+.uv-btn-row {
+  border: 1px solid #e0ddd5;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #3a372f;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.uv-btn-row:hover {
+  background: #f1efe9;
+}
+.uv-btn-row--danger {
+  border-color: #edd6d0;
+  color: #b3402e;
+}
+.uv-btn-row--danger:hover {
+  background: #fbf0ee;
+}
+.uv-cell-label {
+  display: none;
+}
+
+/* Empty state */
+.uv-empty {
+  padding: 48px 20px;
+  text-align: center;
+}
+.uv-empty-title {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.uv-empty-msg {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #8a867c;
+}
+
+/* Pagination */
+.uv-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: #faf9f5;
+}
+.uv-page-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #8a867c;
+}
+.uv-page-btns {
+  display: flex;
+  gap: 8px;
+}
+.uv-btn-page {
+  border: 1px solid #e0ddd5;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 6px 13px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #3a372f;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.uv-btn-page:hover:not(:disabled) {
+  background: #f1efe9;
+}
+.uv-btn-page:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ── Slide-in panel (create / edit) ─────────────────────────────────────────── */
+.uv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+.uv-overlay-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 27, 24, 0.38);
+  animation: fadeIn 0.2s ease both;
+}
+.uv-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 420px;
+  max-width: 92vw;
+  background: #ffffff;
+  box-shadow: -16px 0 48px rgba(27, 27, 24, 0.18);
+  display: flex;
+  flex-direction: column;
+  animation: panelIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.uv-panel-head {
+  padding: 20px 26px;
+  border-bottom: 1px solid #eeebe4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.uv-panel-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.uv-panel-sub {
+  margin-top: 3px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  color: #8a867c;
+}
+.uv-panel-close {
+  border: none;
+  background: #f1efe9;
+  border-radius: 7px;
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  color: #57544c;
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.12s ease;
+}
+.uv-panel-close:hover {
+  background: #e7e4dc;
+}
+.uv-panel-body {
+  flex: 1;
+  overflow: auto;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.uv-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.uv-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #ffffff;
+  border: 1px solid #e0ddd5;
+  color: #1b1b18;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.uv-select:focus {
+  border-color: #1e6b52;
+  box-shadow: 0 0 0 3px rgba(30, 107, 82, 0.12);
+}
+.uv-hint {
+  border: 1px dashed #d5d1c6;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #6e6b64;
+}
+.uv-hint strong {
+  font-weight: 600;
+  color: #3a372f;
+}
+.uv-panel-foot {
+  padding: 16px 26px;
+  border-top: 1px solid #eeebe4;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.uv-btn-cancel {
+  border: 1px solid #e0ddd5;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #3a372f;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.uv-btn-cancel:hover {
+  background: #f1efe9;
+}
+.uv-btn-save {
+  border: none;
+  background: #1e6b52;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.uv-btn-save:hover {
+  background: #175a44;
+}
+.uv-btn-save:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* ── Delete confirmation ────────────────────────────────────────────────────── */
+.uv-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+}
+.uv-confirm-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 27, 24, 0.42);
+  animation: fadeIn 0.18s ease both;
+}
+.uv-confirm {
+  position: relative;
+  width: 360px;
+  max-width: 90vw;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: 0 24px 64px rgba(27, 27, 24, 0.25);
+  animation: popIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.uv-confirm-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.uv-confirm-body {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #6e6b64;
+}
+.uv-confirm-actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.uv-btn-cancel--sm {
+  padding: 9px 15px;
+}
+.uv-btn-danger {
+  border: none;
+  background: #b3402e;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.uv-btn-danger:hover {
+  background: #993525;
+}
+.uv-btn-danger:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* ── Toasts ─────────────────────────────────────────────────────────────────── */
+.uv-toasts {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.uv-toast {
+  background: #1b1b18;
+  color: #f7f6f3;
+  border-radius: 99px;
+  padding: 10px 18px 10px 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: 0 8px 24px rgba(27, 27, 24, 0.3);
+  animation: toastIn 0.25s ease both;
+}
+.uv-toast-check {
+  color: #7bc9a4;
+  font-weight: 700;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 880px) {
+  .uv-login {
+    grid-template-columns: 1fr;
+  }
+  .uv-brand {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .uv-topbar-tag {
+    display: none;
+  }
+  .uv-user-email {
+    max-width: 120px;
+  }
+  .uv-title-actions {
+    width: 100%;
+  }
+  .uv-search {
+    flex: 1;
+    width: auto;
+  }
+
+  /* Table → stacked cards */
+  .uv-table-head {
+    display: none;
+  }
+  .uv-row {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+  .uv-cell-role,
+  .uv-cell-status,
+  .uv-cell-added {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .uv-cell-label {
+    display: inline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8a867c;
+  }
+  .uv-cell-actions {
+    justify-content: flex-start;
+  }
+  .uv-btn-row {
+    flex: 1;
+    text-align: center;
+  }
+}
